@@ -28,6 +28,11 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Pages
         uses: actions/configure-pages@v6
+        with:
+          # Pages is not enabled yet, and the app token cannot call
+          # POST /repos/{owner}/{repo}/pages. Ask this action to create
+          # the site (build_type: workflow) with the job token.
+          enablement: true
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
